@@ -9,7 +9,7 @@
 - 代码 HEAD：`70995755c884ec878d6bfdde145368c3e014eff3`
 - 代码 Tree：`7b6db1d6a12153998e530ca2dc74865d4900e9b8`
 - 代码 Parent：`f4d0d0155f7b6c01ecb318b6b9dd8333a669bab1`（R28 统一候选）
-- 文档分支：`docs/hse-r29-closure`（已推送至私有 `ljt8825-hash/HSE`，本地提交 `fc3f59265c0b6e96c11756b43ce712079b012eae` / Tree `b346334ef53c71580bdde1cf87acf0ec3ec5aedd`；远端 SHA 以 GitHub API 回执为准）
+- 文档分支：`docs/hse-r29-closure`（已推送至私有 `ljt8825-hash/HSE`，本地/远端一致提交 `90f31901dfcfffbf56128c5c054208bae248c56e` / Tree `1b0ddf0cad77048a83569ae058b4aed7ed3b3af2`；远端 SHA 已通过 GitHub API 核对）
 - 私有仓库代码候选分支因 OAuth token 缺少 `workflow` scope 被 GitHub 拒绝，未强推、未伪造；证据见 `evidence/r29/logs/r29-private-code-push-blocked.log`。
 
 ## 目录说明

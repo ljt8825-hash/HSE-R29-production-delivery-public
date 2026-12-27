@@ -10,6 +10,7 @@ a6fa3d4add936a037c4df26089d1e8570b6c27a1b660db905dbcaa5cbf727690  D:\hse-r10-r14
 05ca84e05a004ba130313e3ae4ccd4a98605a7f9d1226d5c802f8cc14c92705d  D:\hse-r10-r14-parallel-closure-01\evidence\r29\logs\r29-pc-hazard-ops.log
 8968be4fbbdad5560ab7b5bfb56208b9c74f178fa4ed839d7613d30f5f2522e8  D:\hse-r10-r14-parallel-closure-01\evidence\r29\logs\r29-pc-unified-tests.log
 c4335b989451e1afcf45545d650f5ce64f58303cf9ee7c6bd0e76b7ac0d58732  D:\hse-r10-r14-parallel-closure-01\evidence\r29\logs\r29-private-code-push-blocked.log
+487ac074478369e050815a48427092af70e5ff7a240d2cac861a8c653ca6e494  D:\hse-r10-r14-parallel-closure-01\evidence\r29\logs\r29-public-delivery-secret-scan.log
 58bf73c116b6611c63f82f464f6c1bc8fd7f2852c749a2653accc1690a61ec31  D:\hse-r10-r14-parallel-closure-01\evidence\r29\logs\r29-reg-core.log
 7735ed8d6db88bcbcddffb0ec04f17d683b24b23ba4620a0b4da8b7f657d617d  D:\hse-r10-r14-parallel-closure-01\evidence\r29\logs\r29-reg-pc.log
 2cf0f35b457c2fe25e4058859366926d1a4819c2e1d01a73509d1c06962dec21  D:\hse-r10-r14-parallel-closure-01\evidence\r29\logs\r29-reg-routes.log
