@@ -1,0 +1,130 @@
+{
+  "release": "HSE-R29",
+  "title": "R28 独立验收问题收口与生产主线最终准备",
+  "finalStatus": "PASS_WITH_GAPS",
+  "productionGate": "NOT_READY",
+  "codeCandidate": {
+    "branch": "integration/hse-r29-production-candidate",
+    "head": "70995755c884ec878d6bfdde145368c3e014eff3",
+    "tree": "7b6db1d6a12153998e530ca2dc74865d4900e9b8",
+    "parent": "f4d0d0155f7b6c01ecb318b6b9dd8333a669bab1",
+    "baseBranch": "integration/hse-r28-production-candidate",
+    "changedFiles": 24,
+    "insertions": 1409,
+    "deletions": 77,
+    "privateGithubPushed": false,
+    "privatePushBlocker": "gh token scopes gist, read:org, repo lack workflow scope"
+  },
+  "docsBranch": "docs/hse-r29-closure",
+  "publicDeliveryRepository": {
+    "url": "https://github.com/ljt8825-hash/HSE-R29-production-delivery-public",
+    "visibility": "public",
+    "purpose": "完整可读源码快照、R29 报告/门禁/manifest/SHA256SUMS、R29 原始日志与 JSON、R29 补丁"
+  },
+  "evidence": {
+    "pcHazardOpsE2E": {
+      "exit": 0,
+      "hazardId": 4443,
+      "overdueHazardId": 4444,
+      "attachmentId": 7,
+      "legacyAttachmentRowId": 1,
+      "log": "evidence/r29/logs/r29-pc-hazard-ops.log",
+      "result": "evidence/r29/pc-hazard-ops/r29-pc-hazard-ops-result.json"
+    },
+    "pcUnifiedUnitTests": {
+      "exit": 0,
+      "files": 4,
+      "testsPassed": 43,
+      "testsFailed": 0,
+      "log": "evidence/r29/logs/r29-pc-unified-tests.log"
+    },
+    "r28RegressionRecheck": {
+      "coreLoopExit": 0,
+      "pcUnifiedExit": 0,
+      "r27NewRoutesExit": 0,
+      "logs": [
+        "evidence/r29/logs/r29-reg-core.log",
+        "evidence/r29/logs/r29-reg-pc.log",
+        "evidence/r29/logs/r29-reg-routes.log"
+      ]
+    },
+    "baselineRecheck": {
+      "path": "evidence/r29/r29-baseline-recheck.json",
+      "backupSha256": "21cd01a7a623d80ea7f75c8f6508f580c88a727d7ce2f99dbb648b83b997cc3b",
+      "backupBytes": 11365383,
+      "restoreDbQuery": "test_hse_r28_restore_01|389|115|5|22|3",
+      "h5DeployMismatches": 0
+    },
+    "credentialInventory": {
+      "path": "evidence/r29/credentials/r29-credential-inventory.json",
+      "redacted": true,
+      "historyCategoriesWithHits": [
+        { "category": "admin_default_password", "commits": 36, "files": 75, "hits": 243 },
+        { "category": "db_password_literal", "commits": 20, "files": 23, "hits": 44 },
+        { "category": "cloud_or_generic_secret_literal", "commits": 1, "files": 1, "hits": 1 },
+        { "category": "provider_token_pattern", "commits": 4, "files": 5, "hits": 13 }
+      ],
+      "productionRotationStatus": "NOT_EXECUTED_EXTERNAL_DEPENDENCY"
+    },
+    "secretScan": {
+      "repoExit": 0,
+      "testsPassed": 36,
+      "testsTotal": 36,
+      "repoLog": "evidence/r29/logs/r29-secret-scan-repo.log",
+      "testsLog": "evidence/r29/logs/r29-secret-scan-tests.log"
+    },
+    "ci": {
+      "status": "EXTERNAL_TECHNICAL_DEPENDENCY",
+      "realSuccessRun": false,
+      "intentionalFailureBlockRun": false
+    },
+    "miniprogram": {
+      "status": "EXTERNAL_TECHNICAL_DEPENDENCY",
+      "r29Changed": false,
+      "devtoolsRealDeviceVerified": false
+    }
+  },
+  "changedFileGroups": {
+    "serverUnifiedHazardOps": [
+      "server/services/bizWriteService.js",
+      "server/routes/hseV1BizWrite.js",
+      "server/routes/hseV1AdminRead.js",
+      "server/routes/hazards/main.js",
+      "server/middleware/bizWriteRouteContract.js",
+      "server/middleware/routeRbac.js"
+    ],
+    "pcFrontend": [
+      "安全看板vben/apps/web-naive/src/api/hse/hazard.ts",
+      "安全看板vben/apps/web-naive/src/views/hazards/index.vue",
+      "安全看板vben/apps/web-naive/src/views/hazards/__tests__/ac-integration-contract.spec.ts"
+    ],
+    "credentialCleanup": [
+      "sql/auth_schema.sql",
+      "scripts/init-db.sh",
+      "start-hse-lan.ps1",
+      "start-hse-naive-fe.ps1",
+      "start-hse-naive.ps1",
+      "start-hse-v2.ps1",
+      "performance/k6/config/environments.js",
+      "tools/verify-exam-a2-api.cjs",
+      "tools/verify-exam-a2-ui.cjs",
+      "tools/verify-org-isolation.mjs",
+      "tools/verify-overall-runtime.mjs",
+      "安全看板vben/apps/web-naive/src/bootstrap.ts",
+      "安全看板vben/apps/web-antd/src/views/_core/authentication/login.vue"
+    ],
+    "evidenceScripts": [
+      "scripts/r29/e2e-pc-hazard-ops.cjs",
+      "scripts/r29/audit-credentials.cjs"
+    ]
+  },
+  "patch": "patches/R29-CODE-vs-R28.diff",
+  "dependenciesNotClosed": [
+    "生产凭据轮换及旧凭据失效/新凭据可用验证（边界禁止操作生产，无授权入口）",
+    "GitHub 私有仓库候选分支推送（gh token 缺 workflow scope）",
+    "Actions 真实成功 run 与故意失败阻断 run（计费/运行条件未恢复）",
+    "微信开发者工具与真机验证（需已登录 IDE 环境）",
+    "正式迁移与生产上线（需所有者授权及迁移方案/DDL/备份/回滚）"
+  ],
+  "independentReview": "等待 ChatGPT 独立源码审核；MainAgent 不自行宣布生产 READY"
+}

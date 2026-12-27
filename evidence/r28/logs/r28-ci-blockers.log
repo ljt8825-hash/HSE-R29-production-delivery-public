@@ -1,0 +1,13 @@
+=== gh auth ===
+github.com
+  ✓ Logged in to github.com account ljt8825-hash (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo'
+=== recent runs ===
+[{"conclusion":"failure","createdAt":"2026-12-27T06:22:00Z","databaseId":52068280257,"event":"push","headBranch":"docs/hse-r27-closure","status":"completed"},{"conclusion":"failure","createdAt":"2026-12-27T06:22:00Z","databaseId":52068279227,"event":"push","headBranch":"docs/hse-r27-closure","status":"completed"},{"conclusion":"failure","createdAt":"2026-12-27T06:21:59Z","databaseId":52068278041,"event":"push","headBranch":"docs/hse-r27-closure","status":"completed"},{"conclusion":"failure","createdAt":"2026-12-27T05:06:02Z","databaseId":52060576561,"event":"push","headBranch":"docs/hse-r26-closure","status":"completed"},{"conclusion":"failure","createdAt":"2026-12-27T05:06:01Z","databaseId":52060575346,"event":"push","headBranch":"docs/hse-r26-closure","status":"completed"}]
+=== run 52068280257 ===
+{"conclusion":"failure","databaseId":52068280257,"headBranch":"docs/hse-r27-closure","jobs":[],"status":"completed"}
+=== jobs api ===
+{"total_count":0,"jobs":[]}

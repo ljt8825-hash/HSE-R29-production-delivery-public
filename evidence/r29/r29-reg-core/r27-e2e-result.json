@@ -1,0 +1,244 @@
+{
+  "runId": "20261227130125257_61580a",
+  "base": "http://127.0.0.1:5677",
+  "database": "test_hse_r27_e2e_01",
+  "startedAt": "2026-12-27T13:01:25.298Z",
+  "steps": [
+    {
+      "step": "health",
+      "ok": true,
+      "at": "2026-12-27T13:01:25.335Z",
+      "status": 200,
+      "environment": "development"
+    },
+    {
+      "step": "login",
+      "ok": true,
+      "at": "2026-12-27T13:01:25.554Z",
+      "reporterRole": "manager",
+      "reviewerRole": "hse_manager",
+      "workerRole": "grid_inspector",
+      "managerBRole": "township_manager",
+      "workerChannel": "non-h5 (wechat binding required)"
+    },
+    {
+      "step": "township-spoof-rejected",
+      "ok": true,
+      "at": "2026-12-27T13:01:25.699Z",
+      "status": 403,
+      "errorCode": "TOWNSHIP_SCOPE_FORBIDDEN"
+    },
+    {
+      "step": "attachment-upload",
+      "ok": true,
+      "at": "2026-12-27T13:01:25.720Z",
+      "status": 201,
+      "attachmentId": "8",
+      "mimeType": "image/png",
+      "sizeBytes": 68,
+      "statusField": "staging"
+    },
+    {
+      "step": "hazard-report",
+      "ok": true,
+      "at": "2026-12-27T13:01:25.761Z",
+      "status": 200,
+      "hazardId": 4445,
+      "smStatus": "submitted",
+      "smVersion": 1,
+      "attachmentIds": [
+        "8"
+      ],
+      "source": "legacy_hazards_pending_decision",
+      "masterTable": "hazards"
+    },
+    {
+      "step": "hazard-report-idempotent-replay",
+      "ok": true,
+      "at": "2026-12-27T13:01:25.802Z",
+      "status": 200,
+      "hazardId": 4445,
+      "idempotent": true,
+      "attachmentIds": [
+        "8"
+      ]
+    },
+    {
+      "step": "pg-after-report",
+      "ok": true,
+      "at": "2026-12-27T13:01:25.820Z",
+      "hazardRow": {
+        "id": "4445",
+        "description": "R27端到端测试隐患 20261227130125257_61580a",
+        "township": "R27_TOWN_A",
+        "status": "discovered",
+        "responsible_id": null,
+        "check_township": null
+      },
+      "workflow": {
+        "master_table": "hazards",
+        "hazard_id": "4445",
+        "sm_status": "submitted",
+        "version": 1,
+        "reporter_user_id": 270,
+        "reporter_employee_id": "6693",
+        "assignee_employee_id": null
+      },
+      "attachment": {
+        "id": "8",
+        "status": "bound",
+        "biz_type": "hazard",
+        "biz_id": 4445,
+        "slot": "scene",
+        "sha256Match": true
+      }
+    },
+    {
+      "step": "attachment-authz-before-assign",
+      "ok": true,
+      "at": "2026-12-27T13:01:25.892Z",
+      "reporter": 200,
+      "workerNotYetAssignee": 403,
+      "managerB": 403,
+      "anonymous": 401
+    },
+    {
+      "step": "hazard-assign",
+      "ok": true,
+      "at": "2026-12-27T13:01:25.920Z",
+      "status": 200,
+      "smStatus": "rectifying",
+      "smVersion": 2,
+      "assigneeEmployeeId": 6694
+    },
+    {
+      "step": "attachment-authz-after-assign",
+      "ok": true,
+      "at": "2026-12-27T13:01:25.959Z",
+      "assigneeContentStatus": 200,
+      "assigneeContentSha256Match": true,
+      "assigneeUrlStatus": 200,
+      "managerBContentStatus": 403
+    },
+    {
+      "step": "cross-township-denied",
+      "ok": true,
+      "at": "2026-12-27T13:01:25.983Z",
+      "managerBHazardDetail": 403,
+      "managerBRectify": 403,
+      "rectifyErrorCode": "HAZARD_RECTIFY_FORBIDDEN"
+    },
+    {
+      "step": "hazard-rectify",
+      "ok": true,
+      "at": "2026-12-27T13:01:26.011Z",
+      "status": 200,
+      "smStatus": "rechecking",
+      "smVersion": 3,
+      "rectification": "R27已完成整改并清理现场"
+    },
+    {
+      "step": "hazard-review-close",
+      "ok": true,
+      "at": "2026-12-27T13:01:26.041Z",
+      "status": 200,
+      "smStatus": "closed",
+      "smVersion": 4
+    },
+    {
+      "step": "closed-terminal-rejected",
+      "ok": true,
+      "at": "2026-12-27T13:01:26.055Z",
+      "status": 409,
+      "errorCode": "TERMINAL_STATE_IMMUTABLE"
+    },
+    {
+      "step": "pg-final-chain",
+      "ok": true,
+      "at": "2026-12-27T13:01:26.090Z",
+      "hazard": {
+        "id": "4445",
+        "status": "closed",
+        "township": "R27_TOWN_A",
+        "responsible_id": "6694",
+        "fixer_id": 6694,
+        "rectification": "R27已完成整改并清理现场",
+        "rectify_date": "2026-12-26T16:00:00.000Z",
+        "reviewer_id": null,
+        "review_date": "2026-12-26T16:00:00.000Z",
+        "review_result": "pass"
+      },
+      "workflow": {
+        "master_table": "hazards",
+        "hazard_id": "4445",
+        "sm_status": "closed",
+        "version": 4,
+        "reporter_user_id": 270,
+        "reporter_employee_id": "6693",
+        "assignee_employee_id": "6694",
+        "reviewer_user_id": 272,
+        "reviewer_employee_id": "6695",
+        "rectification": "R27已完成整改并清理现场"
+      },
+      "auditCount": 5,
+      "audit": [
+        {
+          "seq": 1,
+          "from": "draft",
+          "to": "submitted",
+          "actorEmployeeId": 6693,
+          "source": "manual"
+        },
+        {
+          "seq": 2,
+          "from": "submitted",
+          "to": "rectifying",
+          "actorEmployeeId": 6695,
+          "source": "manual"
+        },
+        {
+          "seq": 3,
+          "from": "rectifying",
+          "to": "rectified",
+          "actorEmployeeId": 6694,
+          "source": "manual"
+        },
+        {
+          "seq": 4,
+          "from": "rectified",
+          "to": "rechecking",
+          "actorEmployeeId": 6694,
+          "source": "manual"
+        },
+        {
+          "seq": 5,
+          "from": "rechecking",
+          "to": "closed",
+          "actorEmployeeId": 6695,
+          "source": "manual"
+        }
+      ],
+      "duplicateHazardRowsForKey": 1,
+      "auditApiStatus": 200,
+      "detailApiStatus": 200
+    }
+  ],
+  "assertions": {
+    "h5ChannelReporterReviewerLogin": true,
+    "miniprogramBindingChannelWorkerLogin": true,
+    "hseManagerRoleAccepted": true,
+    "crossTownshipSpoofRejected": true,
+    "attachmentUploadedAndBoundInPG": true,
+    "reportIdempotentSingleRow": true,
+    "attachmentAuthzBeforeAssignDeniedToNonAssignee": true,
+    "attachmentAuthzAfterAssignAllowedToAssignee": true,
+    "attachmentAuthzCrossTownshipDenied": true,
+    "assignRectifyReviewCloseRealPg": true,
+    "terminalClosedRejectsRectify": true,
+    "auditTrailPersisted": true,
+    "hazardId": 4445,
+    "attachmentId": "8"
+  },
+  "ok": true,
+  "finishedAt": "2026-12-27T13:01:26.091Z"
+}

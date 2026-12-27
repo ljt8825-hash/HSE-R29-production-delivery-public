@@ -1,0 +1,28 @@
+{
+  "task": "HSE-R28 WP-A backup and independent restore verification",
+  "sourceDatabase": "test_hse_r27_e2e_01",
+  "restoreDatabase": "test_hse_r28_restore_01",
+  "backupFile": "D:\\hse-r10-r14-parallel-closure-01\\evidence\\r28\\backup\\r28-e2e.dump",
+  "backupBytes": 11365383,
+  "backupSha256": "21CD01A7A623D80EA7F75C8F6508F580C88A727D7CE2F99DBB648B83B997CC3B",
+  "pgDumpExit": 0,
+  "pgRestoreExit": 0,
+  "source": {
+    "publicTables": 389,
+    "hazards": 115,
+    "r04_biz_hazard_workflow": 5,
+    "r04_hazard_transition_audit": 22,
+    "biz_attachments": 3,
+    "hazardsStatusMd5": "fc3a130e7fb502b51a7428d38f87508c"
+  },
+  "restored": {
+    "publicTables": 389,
+    "hazards": 115,
+    "r04_biz_hazard_workflow": 5,
+    "r04_hazard_transition_audit": 22,
+    "biz_attachments": 3,
+    "hazardsStatusMd5": "fc3a130e7fb502b51a7428d38f87508c"
+  },
+  "allMatched": true,
+  "verifiedAt": "2026-12-27T17:31:00+08:00"
+}

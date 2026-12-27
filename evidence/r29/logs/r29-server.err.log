@@ -1,0 +1,9 @@
+[CONFIG] 以下推荐变量未设置，将使用默认值: CORS_ORIGINS
+[FATAL] import.js: PYTHON_PATH 环境变量未设置，智能导入功能不可用
+[慢查询] 1344ms | 
+      SELECT a.id, a.seq, a.from_status, a.to_status, a.comment, a.source, a.at,
+             COALESCE(e.name, a.actor_employee_id::text) AS changed_by
+        FROM public.r04_hazard_transition_audit a
+        LEFT JOIN public.v_employee_current e ON e.employee_id = a.actor_employee_id
+       WHERE a.hazard_id = $1
+       ORDER BY a.seq DESC, a.id DESC | 参数: [4443]

@@ -1,0 +1,163 @@
+{
+  "runId": "20261227125505146_e5ee35",
+  "base": "http://127.0.0.1:5677",
+  "database": "test_hse_r27_e2e_01",
+  "startedAt": "2026-12-27T12:55:05.195Z",
+  "steps": [
+    {
+      "step": "health",
+      "ok": true,
+      "at": "2026-12-27T12:55:05.233Z",
+      "status": 200
+    },
+    {
+      "step": "login",
+      "ok": true,
+      "at": "2026-12-27T12:55:05.375Z",
+      "managerARole": "hse_manager",
+      "managerBRole": "township_manager",
+      "workerRole": "grid_inspector"
+    },
+    {
+      "step": "report-main",
+      "ok": true,
+      "at": "2026-12-27T12:55:05.450Z",
+      "hazardId": 4443,
+      "smStatus": "submitted"
+    },
+    {
+      "step": "edit-pg",
+      "ok": true,
+      "at": "2026-12-27T12:55:05.507Z",
+      "status": 200,
+      "smVersion": 2,
+      "changedFields": [
+        "description",
+        "measure",
+        "location",
+        "remark"
+      ],
+      "masterStatus": "discovered"
+    },
+    {
+      "step": "edit-boundaries",
+      "ok": true,
+      "at": "2026-12-27T12:55:05.612Z",
+      "protected": 400,
+      "worker": 403,
+      "managerB": 403,
+      "anon": 401,
+      "legacyPut": 410,
+      "legacyDelete": 410
+    },
+    {
+      "step": "attachment-upload-pg",
+      "ok": true,
+      "at": "2026-12-27T12:55:05.660Z",
+      "attachmentId": 7,
+      "status": "bound",
+      "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "sizeBytes": 68
+    },
+    {
+      "step": "attachment-list",
+      "ok": true,
+      "at": "2026-12-27T12:55:05.683Z",
+      "unifiedCount": 1,
+      "legacyCount": 0
+    },
+    {
+      "step": "attachment-content-acl",
+      "ok": true,
+      "at": "2026-12-27T12:55:05.736Z",
+      "status": 200,
+      "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "contentType": "image/png",
+      "anon": 401,
+      "worker": 403,
+      "managerB": 403
+    },
+    {
+      "step": "legacy-attachment-readonly",
+      "ok": true,
+      "at": "2026-12-27T12:55:05.868Z",
+      "legacyId": 1,
+      "listed": true,
+      "contentStatus": 200,
+      "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "workerStatus": 403,
+      "deleteStatus": 400
+    },
+    {
+      "step": "attachment-soft-delete",
+      "ok": true,
+      "at": "2026-12-27T12:55:05.943Z",
+      "status": 200,
+      "dbStatus": "deleted",
+      "contentAfter": 404,
+      "secondDelete": 409,
+      "physicalRowRetained": true
+    },
+    {
+      "step": "versions-audit",
+      "ok": true,
+      "at": "2026-12-27T12:55:07.856Z",
+      "status": 200,
+      "total": 4,
+      "sources": [
+        "hazard_versions",
+        "r04_hazard_transition_audit"
+      ],
+      "workflowVersion": 4
+    },
+    {
+      "step": "reminders-high-risk",
+      "ok": true,
+      "at": "2026-12-27T12:55:07.890Z",
+      "status": 200,
+      "total": 2,
+      "containsNew": true,
+      "workerStatus": 403,
+      "source": "hazards_pg_reminders_high_risk"
+    },
+    {
+      "step": "reminders-overdue",
+      "ok": true,
+      "at": "2026-12-27T12:55:08.132Z",
+      "overdueStatus": 200,
+      "overdueTotal": 61,
+      "containsNew": true,
+      "responsibleAnalysisStatus": 200,
+      "source": "hazards_pg_reminders_overdue"
+    },
+    {
+      "step": "hazard-soft-delete",
+      "ok": true,
+      "at": "2026-12-27T12:55:08.190Z",
+      "status": 200,
+      "dbIsDeleted": true,
+      "rowRetained": true,
+      "secondDelete": 404,
+      "listContains": false,
+      "versionRecorded": true
+    }
+  ],
+  "assertions": {
+    "hazardId": 4443,
+    "overdueHazardId": 4444,
+    "attachmentId": 7,
+    "legacyRowId": 1,
+    "editUnified": true,
+    "deleteSoft": true,
+    "attachmentUnified": true,
+    "legacyReadOnly": true,
+    "versionsUnified": true,
+    "remindersUnified": true,
+    "legacyWriteRetired410": true,
+    "workerDenied": true,
+    "anonymous401": true,
+    "pgPersistence": true
+  },
+  "ok": true,
+  "finishedAt": "2026-12-27T12:55:08.205Z"
+}

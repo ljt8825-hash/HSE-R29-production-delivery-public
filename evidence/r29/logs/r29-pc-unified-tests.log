@@ -1,0 +1,53 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90mD:/hse-r10-r14-parallel-closure-01/worktrees/r29-mainline/安全看板vben/apps/web-naive[39m
+
+(!) %VITE_APP_TITLE% is not defined in env variables found in /index.html. Is the variable mistyped?
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m四状态操作可见性（getHazardActionVisibility——按钮渲染单一真相源）[2m > [22mdiscovered：可进入整改操作；不得直接复查、不得直接关闭[32m 3[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m四状态操作可见性（getHazardActionVisibility——按钮渲染单一真相源）[2m > [22mprocessing：可提交复查；不得直接复查通过、不得直接关闭[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m四状态操作可见性（getHazardActionVisibility——按钮渲染单一真相源）[2m > [22mpending_review：仅查看——真实复查写入操作不可见[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m四状态操作可见性（getHazardActionVisibility——按钮渲染单一真相源）[2m > [22mclosed：不允许再次整改、提交复查或关闭[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m四状态操作可见性（getHazardActionVisibility——按钮渲染单一真相源）[2m > [22m未知/空状态：全部操作不可见（fail-closed）[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m真实复查写入与直接关闭入口不得回归（页面源码边界）[2m > [22mpending_review 不出现真实复查写入按钮：页面代码无复查确认按钮与复查 Modal[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m真实复查写入与直接关闭入口不得回归（页面源码边界）[2m > [22mclosed 不出现整改和关闭按钮依赖：直接关闭入口整体移除[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m真实复查写入与直接关闭入口不得回归（页面源码边界）[2m > [22m不得通过页面编辑表单修改隐患状态/复查字段（formModel 仅普通字段）[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m真实复查写入与直接关闭入口不得回归（页面源码边界）[2m > [22m不得通过普通编辑接口修改复查/整改字段：payload 从 formModel 派生且剔除 rectification[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m真实复查写入与直接关闭入口不得回归（页面源码边界）[2m > [22mFIX-09：复查/关闭 API 受权限控制导出（默认无权限不展示入口）[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m真实复查写入与直接关闭入口不得回归（页面源码边界）[2m > [22m操作可见性单一真相源被页面引用（模板 v-if 与测试消费同一函数）[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m请求失败不显示成功提示；失败后重新加载服务端真实状态[2m > [22m写操作 catch 分支不得调用 message.success（失败不伪造成功）[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m请求失败不显示成功提示；失败后重新加载服务端真实状态[2m > [22m成功流转后调用 onRefresh 重新拉取服务端状态（页面刷新后以服务端真实状态为准）[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m请求失败不显示成功提示；失败后重新加载服务端真实状态[2m > [22m并发/失败防护：操作按钮由服务端状态驱动，失败后用户可刷新重载（onRefresh 存在且被使用）[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ui-boundary.spec.ts[2m > [22m技术约束（不新增依赖 / 只使用 Naive UI）[2m > [22m页面与 API 层不得引入 ant-design-vue[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/fix09-permission-boundary.spec.ts[2m > [22mFIX-09 复查/关闭入口的状态 + 权限双重门禁[2m > [22m默认无权限（仅传 status）：四状态及异常状态全部 fail-closed[32m 3[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/fix09-permission-boundary.spec.ts[2m > [22mFIX-09 复查/关闭入口的状态 + 权限双重门禁[2m > [22m普通编辑权限不得打开复查/关闭入口[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/fix09-permission-boundary.spec.ts[2m > [22mFIX-09 复查/关闭入口的状态 + 权限双重门禁[2m > [22m持 review 权限且 pending_review：仅复查入口可见[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/fix09-permission-boundary.spec.ts[2m > [22mFIX-09 复查/关闭入口的状态 + 权限双重门禁[2m > [22m持 close 权限且 pending_review：仅关闭入口可见[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/fix09-permission-boundary.spec.ts[2m > [22mFIX-09 复查/关闭入口的状态 + 权限双重门禁[2m > [22mclosed 状态即使持全部权限也不可复查/关闭（不可回退/重复）[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/fix09-permission-boundary.spec.ts[2m > [22mFIX-09 复查/关闭入口的状态 + 权限双重门禁[2m > [22m普通编辑边界保持：仅 discovered/processing 可编辑，pending_review/closed 只读[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/fix09-permission-boundary.spec.ts[2m > [22mFIX-09 复查/关闭入口的状态 + 权限双重门禁[2m > [22mauthority 口径核对：角色码不得作为权限依据（accessCodes 只返回角色码）[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/fix09-permission-boundary.spec.ts[2m > [22mFIX-09 复查/关闭入口的状态 + 权限双重门禁[2m > [22m非授权角色码不打开复查/关闭入口（既有角色可见性不变）[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ac-integration-contract.spec.ts[2m > [22mR28：PC 核心隐患链路统一接入 /api/hse/v1（真实发起请求）[2m > [22m上报 / 指派 / 整改 / 复查均调用 /hse/v1 统一 PG 端点，不再调用旧写路径[32m 3[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ac-integration-contract.spec.ts[2m > [22mR28：PC 核心隐患链路统一接入 /api/hse/v1（真实发起请求）[2m > [22mFIX-09：模块导出受权限控制的复查/关闭 API，并保留兼容导出[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ac-integration-contract.spec.ts[2m > [22mR28：PC 核心隐患链路统一接入 /api/hse/v1（真实发起请求）[2m > [22m403 / 业务 -3 / 网络失败均原样抛出，API 层不吞错、不伪造成功[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ac-integration-contract.spec.ts[2m > [22mR29：PC 剩余隐患操作（编辑/删除/附件/版本/提醒）统一接入 /api/hse/v1[2m > [22m五项操作均调用 /hse/v1，不再调用旧 /hazards 写路径[32m 14[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ac-integration-contract.spec.ts[2m > [22mR29：PC 剩余隐患操作（编辑/删除/附件/版本/提醒）统一接入 /api/hse/v1[2m > [22m旧附件负 ID 禁止删除，前端不发送旧 DELETE[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ac-integration-contract.spec.ts[2m > [22m页面真实处理器执行（从 index.vue 抽取函数体并注入依赖）[2m > [22mdiscovered 整改成功：调用真实 API、显示成功提示、关闭弹窗并重新读取服务端数据[32m 41[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ac-integration-contract.spec.ts[2m > [22m页面真实处理器执行（从 index.vue 抽取函数体并注入依赖）[2m > [22m业务 -3 拒绝：无成功提示、无刷新、弹窗保留、错误向上传播路径被 catch 收敛[32m 4[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ac-integration-contract.spec.ts[2m > [22m页面真实处理器执行（从 index.vue 抽取函数体并注入依赖）[2m > [22m403 与网络失败：均不出现假成功、不刷新本地状态[32m 7[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ac-integration-contract.spec.ts[2m > [22m页面真实处理器执行（从 index.vue 抽取函数体并注入依赖）[2m > [22mR28 指派成功：成功后关闭弹窗、刷新服务端数据；失败无假成功[32m 9[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ac-integration-contract.spec.ts[2m > [22m页面真实处理器执行（从 index.vue 抽取函数体并注入依赖）[2m > [22mR28 复查：pass 直接关闭、fail 回退整改；失败无成功提示、无刷新[32m 7[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/ac-integration-contract.spec.ts[2m > [22m四状态操作边界（直接消费 actions.ts 的单一真相源）[2m > [22mdiscovered 仅整改；processing 仅提交复查；pending_review / closed 全只读[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/edit-delete-boundary.spec.ts[2m > [22mWP-04 前端：逐状态真实组件渲染[2m > [22m1. discovered：查看 / 编辑 / 整改 / 删除可见，提交复查不可见[32m 11[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/edit-delete-boundary.spec.ts[2m > [22mWP-04 前端：逐状态真实组件渲染[2m > [22m2. processing：查看 / 编辑 / 提交复查可见，整改与删除不可见[32m 2[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/edit-delete-boundary.spec.ts[2m > [22mWP-04 前端：逐状态真实组件渲染[2m > [22m3. pending_review：仅查看 + 只读标识[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/edit-delete-boundary.spec.ts[2m > [22mWP-04 前端：逐状态真实组件渲染[2m > [22m4. closed：仅查看 + 只读标识[32m 1[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/edit-delete-boundary.spec.ts[2m > [22mWP-04 前端：逐状态真实组件渲染[2m > [22m5. null / 空串 / 未知状态：保守只读[32m 2[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/edit-delete-boundary.spec.ts[2m > [22mWP-04 前端：逐状态真实组件渲染[2m > [22m6. 普通编辑与整改字段编辑区分：payload 剔除 rectification[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/edit-delete-boundary.spec.ts[2m > [22mWP-04 前端：逐状态真实组件渲染[2m > [22m7. 删除边界：列表删除按钮与弹窗均受 canDelete 控制[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/edit-delete-boundary.spec.ts[2m > [22mWP-04 前端：逐状态真实组件渲染[2m > [22m8. 失败不得假成功：onSubmit / onDelete 仅在 await 成功后 message.success[32m 0[2mms[22m[39m
+ [32m✓[39m src/views/hazards/__tests__/edit-delete-boundary.spec.ts[2m > [22mWP-04 前端：逐状态真实组件渲染[2m > [22m9. 状态变化后服务端刷新：操作成功后统一调用 onRefresh[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m43 passed[39m[22m[90m (43)[39m
+[2m   Start at [22m 21:10:31
+[2m   Duration [22m 2.01s[2m (transform 261ms, setup 0ms, import 1.21s, tests 137ms, environment 1.30s)[22m
+

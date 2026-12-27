@@ -1,0 +1,14 @@
+{"step":"health","ok":true,"at":"2026-12-27T13:01:26.322Z","status":200}
+{"step":"login","ok":true,"at":"2026-12-27T13:01:26.411Z","managerARole":"hse_manager","managerBRole":"township_manager","workerRole":"grid_inspector"}
+{"step":"permission-boundary","ok":true,"at":"2026-12-27T13:01:26.444Z","anon":401,"worker":403,"managerB":403}
+{"step":"pc-report","ok":true,"at":"2026-12-27T13:01:26.475Z","status":200,"hazardId":4446,"smStatus":"submitted","masterTable":"hazards"}
+{"step":"report-idempotent","ok":true,"at":"2026-12-27T13:01:26.509Z","hazardId":4446,"idempotent":true}
+{"step":"pc-list","ok":true,"at":"2026-12-27T13:01:26.525Z","status":200,"total":4,"containsNew":true}
+{"step":"pc-detail","ok":true,"at":"2026-12-27T13:01:26.538Z","status":200,"hazardId":4446}
+{"step":"pc-stats","ok":true,"at":"2026-12-27T13:01:26.553Z","status":200,"total":121}
+{"step":"pc-assign","ok":true,"at":"2026-12-27T13:01:26.576Z","status":200,"smStatus":"rectifying"}
+{"step":"worker-pc-rectify-denied","ok":true,"at":"2026-12-27T13:01:26.584Z","status":403}
+{"step":"pc-rectify","ok":true,"at":"2026-12-27T13:01:26.612Z","status":200,"smStatus":"rechecking"}
+{"step":"pc-review-close","ok":true,"at":"2026-12-27T13:01:26.629Z","status":200,"smStatus":"closed"}
+{"step":"pg-persistence","ok":true,"at":"2026-12-27T13:01:26.647Z","workflowStatus":"closed","version":4,"auditCount":5,"transitions":["draft->submitted","submitted->rectifying","rectifying->rectified","rectified->rechecking","rechecking->closed"],"masterStatus":"closed"}
+{"step":"pc-list-closed","ok":true,"at":"2026-12-27T13:01:26.665Z","containsNew":true}
